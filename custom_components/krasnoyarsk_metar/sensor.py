@@ -178,7 +178,13 @@ def _taf_value(coordinator_data, key):
 
 def _taf_wind_speed(coordinator_data, key):
     value = _taf_value(coordinator_data, key)
-    return float(value) if isinstance(value, (int, float)) else None
+
+    if not isinstance(value, (int, float)):
+        return None
+
+    # AviationWeather.gov returns TAF wind speed/gust in knots.
+    # Convert to km/h so the sensor matches the METAR wind sensors.
+    return round(float(value) * 1.852, 1)
 
 
 def _taf_datetime(coordinator_data, key):
@@ -283,7 +289,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         name="Скорость ветра",
         icon="mdi:weather-windy",
         device_class=SensorDeviceClass.WIND_SPEED,
-        native_unit_of_measurement=UnitOfSpeed.KNOTS,
+        native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
     ),
@@ -292,7 +298,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         name="Порыв ветра",
         icon="mdi:weather-windy-variant",
         device_class=SensorDeviceClass.WIND_SPEED,
-        native_unit_of_measurement=UnitOfSpeed.KNOTS,
+        native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
     ),
@@ -518,7 +524,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         icon="mdi:weather-windy",
         source="taf",
         device_class=SensorDeviceClass.WIND_SPEED,
-        native_unit_of_measurement=UnitOfSpeed.KNOTS,
+        native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
         value_getter=lambda data, key: _taf_wind_speed(data, "wspd"),
     ),
@@ -528,7 +534,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         icon="mdi:weather-windy-variant",
         source="taf",
         device_class=SensorDeviceClass.WIND_SPEED,
-        native_unit_of_measurement=UnitOfSpeed.KNOTS,
+        native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
         value_getter=lambda data, key: _taf_wind_speed(data, "wgst"),
     ),
