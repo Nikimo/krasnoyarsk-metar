@@ -176,6 +176,11 @@ def _taf_value(coordinator_data, key):
     return _current_taf_forecast(coordinator_data).get(key)
 
 
+def _taf_wind_speed(coordinator_data, key):
+    value = _taf_value(coordinator_data, key)
+    return float(value) if isinstance(value, (int, float)) else None
+
+
 def _taf_datetime(coordinator_data, key):
     value = _taf_value(coordinator_data, key)
     if not isinstance(value, (int, float)):
@@ -515,7 +520,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         device_class=SensorDeviceClass.WIND_SPEED,
         native_unit_of_measurement=UnitOfSpeed.KNOTS,
         state_class=SensorStateClass.MEASUREMENT,
-        value_getter=lambda data, key: _taf_value(data, "wspd"),
+        value_getter=lambda data, key: _taf_wind_speed(data, "wspd"),
     ),
     KrasnoyarskSensorDescription(
         key="taf_wgst",
@@ -525,7 +530,7 @@ SENSORS: tuple[KrasnoyarskSensorDescription, ...] = (
         device_class=SensorDeviceClass.WIND_SPEED,
         native_unit_of_measurement=UnitOfSpeed.KNOTS,
         state_class=SensorStateClass.MEASUREMENT,
-        value_getter=lambda data, key: _taf_value(data, "wgst"),
+        value_getter=lambda data, key: _taf_wind_speed(data, "wgst"),
     ),
     KrasnoyarskSensorDescription(
         key="taf_wdir",
