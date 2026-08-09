@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krasnoyarsk METAR/TAF",
+        "description": "Connect to AviationWeather.gov observations and TAF forecast.",
+        "data": {
+          "name": "Device name",
+          "icao": "ICAO station code"
+        }
+      }
+    },
+    "error": {
+      "invalid_icao": "ICAO code must contain exactly 4 letters or digits."
+    },
+    "abort": {
+      "already_configured": "This weather station is already configured."
+    }
+  }
+}
