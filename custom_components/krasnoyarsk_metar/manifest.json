@@ -1,11 +1,11 @@
 {
   "domain": "krasnoyarsk_metar",
   "name": "Krasnoyarsk METAR",
-  "version": "2.0.0",
-  "documentation": "https://github.com/Nikimo/krasnoyarsk-metar",
-  "issue_tracker": "https://github.com/Nikimo/krasnoyarsk-metar/issues",
   "codeowners": ["@Nikimo"],
-  "requirements": [],
   "config_flow": true,
-  "iot_class": "cloud_polling"
+  "documentation": "https://github.com/Nikimo/krasnoyarsk-metar",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Nikimo/krasnoyarsk-metar/issues",
+  "requirements": [],
+  "version": "2.0.0"
 }
