@@ -201,10 +201,19 @@ def _taf_visibility(coordinator_data, key):
     value = _taf_value(coordinator_data, key)
     if value is None:
         return None
+
     try:
-        return round(float(str(value).rstrip("+")) * 1.609344, 1)
+        value_str = str(value).rstrip("+")
+        meters = float(value_str)
     except ValueError:
         return None
+
+    # TAF visibility is reported in meters.
+    # 9999 means 10 km or more.
+    if meters >= 9999:
+        return 10.0
+
+    return round(meters / 1000, 1)
 
 
 def _taf_clouds(coordinator_data, key):
